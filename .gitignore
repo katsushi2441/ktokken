@@ -1,0 +1,6 @@
+outputs/
+*.sqlite
+ktokken_data/
+public/ktokken_config.php
+__pycache__/
+.env

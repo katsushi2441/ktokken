@@ -1,0 +1,11 @@
+<?php
+/** Kurage 特殊健診・作業環境測定台帳 の設定。このファイルを ktokken_config.php という名前で、ktokken.php と同じ場所に置く。 */
+define('KT_ORG_NAME', '株式会社サンプル 本社工場');      // 画面と印刷に出す事業場の名前
+define('KT_PASS', 'ここを長い合言葉に変える');           // 入る合言葉（空のままでは入れない）
+
+// AI（MCP）の窓口。空なら窓口は閉じている（docs/02_ai_mcp.md）
+define('KT_API_TOKEN', '');
+// 健診の結果は機微な個人情報なので、AI の窓口は既定で氏名・社員番号と一人ひとりの所見を返さない。
+// 返してよいと社内で決めたときだけ true にする。
+define('KT_MCP_NAMES', false);     // true で氏名・社員番号を返す
+define('KT_MCP_FINDINGS', false);  // true で一人ひとりの直近の所見・医師の意見・事後措置を返す
