@@ -9,6 +9,8 @@
 所見の判定、測定値の評価（管理区分の計算）、医学的な助言はしません（記録の台帳に徹します）。
 
 - MIT License / 株式会社エクスブリッジ
+- デモ: https://proto.exbridge.jp/ktokken/
+- 導入版（kappstore）: https://kappstore.exbridge.jp/app.php?id=4e11d4bac1238272
 - デモ: https://proto.exbridge.jp/ktokken/ （架空の塗装・めっき工場。訪問した人ごとに別のデータベース）
 - 置き方: [docs/01_setup.md](docs/01_setup.md)
 - AI（Claude などから読む MCP）: [docs/02_ai_mcp.md](docs/02_ai_mcp.md)
