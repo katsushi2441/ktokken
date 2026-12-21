@@ -163,6 +163,7 @@ check("第36条：六月以内ごとに一回・四十年間（measure sekimen 6
 check("第37条：評価の記録 四十年間", has("sekimen", "37", "第三管理区分", "四十年間"))
 allsek = "".join(flat(txt(a)) for a in law("sekimen").find(".//MainProvision").iter("Article"))
 check("石綿則の本則に「作業環境管理専門家」は無い（第3管理区分の措置は第38条まで）", "作業環境管理専門家" not in allsek and has("sekimen", "38", "第三管理区分に区分された場所", "直ちに"))
+check("石綿則 第38条：点検と改善・効果の確認・呼吸用保護具・周知（画面と README の言い方）", has("sekimen", "38", "点検を行い", "効果を確認", "呼吸用保護具", "周知させなければならない"))
 
 print("■ 高気圧作業安全衛生規則")
 check("第38条：高圧室内業務又は潜水業務・六月以内ごとに一回", has("koatsu", "38", "高圧室内業務又は潜水業務", "六月以内ごとに一回") and G["koatsu"]["months"] == 6)
