@@ -438,7 +438,9 @@ function kt_foot(): void
 }
 function kt_csrf(): string { if (empty($_SESSION['kt_csrf'])) $_SESSION['kt_csrf'] = bin2hex(random_bytes(16)); return '<input type="hidden" name="csrf" value="' . h($_SESSION['kt_csrf']) . '">'; }
 function kt_csrf_ok(): bool { return isset($_SESSION['kt_csrf'], $_POST['csrf']) && hash_equals((string)$_SESSION['kt_csrf'], (string)$_POST['csrf']); }
-function kt_in(): bool { return KT_DEMO || !empty($_SESSION['kt_in']); }
+// ログインの印は、置いたフォルダと合言葉から作る（同じホストに複数置いても混ざらない・合言葉を変えると入り直し）
+function kt_fp(): string { return hash('sha256', __DIR__ . "\0" . (string)KT_PASS); }
+function kt_in(): bool { return KT_DEMO || (isset($_SESSION['kt_in']) && hash_equals(kt_fp(), (string)$_SESSION['kt_in'])); }
 function kt_post(): bool { return ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST'; }
 function kt_go(string $url): void { header('Location: ' . $url); }
 function kt_404(string $why = '見つかりません'): void { http_response_code(404); kt_head($why . '｜' . KT_NAME); kt_top(''); echo '<div class="card"><h1>' . h($why) . '</h1><a class="btn" href="' . h(kt_u()) . '">はじめの画面へ</a></div>'; kt_foot(); }
@@ -498,7 +500,7 @@ function kt_read(array $spec, array $src): array
 
 /* ================= 入口 ================= */
 if (PHP_SAPI !== 'cli' || getenv('KT_WEB_TEST')) {
-    session_name('ktokken'); session_start();
+    session_name('ktokken_' . substr(hash('sha256', __DIR__), 0, 12)); session_start();
     $p = (string)($_GET['p'] ?? '');
     if (($_GET['api'] ?? '') === 'mcp') { kt_api_mcp(); exit; }
     if ($p === 'login' || !kt_in()) { kt_page_login(); exit; }
@@ -534,7 +536,7 @@ function kt_page_login(): void
 {
     $err = '';
     if (kt_post()) {
-        if (KT_PASS !== '' && hash_equals((string)KT_PASS, (string)($_POST['pass'] ?? ''))) { session_regenerate_id(true); $_SESSION['kt_in'] = 1; kt_go(kt_u()); return; }
+        if (KT_PASS !== '' && hash_equals((string)KT_PASS, (string)($_POST['pass'] ?? ''))) { session_regenerate_id(true); $_SESSION['kt_in'] = kt_fp(); kt_go(kt_u()); return; }
         $err = KT_PASS === '' ? '合言葉（KT_PASS）が設定されていません。ktokken_config.php に書いてください。' : '合言葉が違います。';
         usleep(600000);
     }
