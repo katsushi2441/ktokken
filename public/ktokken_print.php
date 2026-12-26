@@ -36,7 +36,7 @@ function kt_print_kojin(array $a): void
        . '<table><tr><th>氏名</th><td>' . h($w['name']) . '</td><th>フリガナ</th><td>' . h($w['kana']) . '</td></tr>'
        . '<tr><th>生年月日</th><td>' . h($w['birth'] ? kt_wareki((string)$w['birth']) : '') . '</td><th>性別</th><td>' . h($w['sex']) . '</td></tr>'
        . '<tr><th>社員番号・所属</th><td>' . h(trim($w['emp_no'] . '　' . $w['dept'])) . '</td><th>雇入年月日</th><td>' . h($w['hired_on'] ? kt_wareki((string)$w['hired_on']) : '') . '</td></tr>'
-       . '<tr><th>業務</th><td colspan="3">' . h($g['name']) . '（' . h($g['basis']) . '）' . ((int)$a['special'] && isset($g['special']) ? '・' . h($g['special']['label']) : '') . '</td></tr>'
+       . '<tr><th>業務</th><td colspan="3">' . h($g['name']) . '（' . h($g['basis']) . '）' . ((int)$a['special'] && isset($g['special']) ? '・' . h($g['special']['label']) . ((int)$a['keep5'] ? '・' . h(KT_KEEP5_LABEL) : '') : '') . '</td></tr>'
        . '<tr><th>物質</th><td>' . h($a['substance']) . '</td><th>作業場所</th><td>' . h($p['name'] ?? '') . '</td></tr>'
        . '<tr><th>従事した期間</th><td colspan="3">' . h($a['start_on'] ? kt_wareki((string)$a['start_on']) : '') . ' 〜 ' . h($a['end_on'] ? kt_wareki((string)$a['end_on']) : '（従事中）') . '</td></tr></table>';
     echo '<div class="scroll"><table><tr><th>実施日</th><th>種類</th><th>医療機関・医師</th><th>検査の項目</th><th>結果</th><th>医師の意見（聴いた日・医師）</th><th>事後措置</th></tr>';

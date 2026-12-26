@@ -11,7 +11,7 @@ function kt_demo_seed_run(PDO $db): void
     $place = fn(array $v) => kt_insert('places', $v + array('building' => '本社工場（見本）', 'dept' => '', 'special' => 0, 'note' => '見本の作業場所'));
     $p1 = $place(array('name' => '第1塗装ブース', 'kind' => 'yuki', 'substances' => 'トルエン、キシレン', 'dept' => '塗装課'));
     $p2 = $place(array('name' => '第2塗装ブース', 'kind' => 'tokka', 'substances' => 'エチルベンゼン', 'dept' => '塗装課'));
-    $p3 = $place(array('name' => 'クロムめっき槽', 'kind' => 'tokka', 'substances' => 'クロム酸', 'dept' => 'めっき課', 'special' => 1));
+    $p3 = $place(array('name' => 'クロムめっき槽', 'kind' => 'tokka', 'substances' => 'クロム酸', 'dept' => 'めっき課'));
     $p4 = $place(array('name' => '前処理（酸洗い）室', 'kind' => 'tokka', 'substances' => '弗化水素', 'dept' => 'めっき課'));
     $p5 = $place(array('name' => 'バフ研磨室', 'kind' => 'funjin', 'substances' => '金属の粉じん', 'dept' => '研磨課'));
 
@@ -32,7 +32,7 @@ function kt_demo_seed_run(PDO $db): void
     $meas($p5, $M(-5), '粉じん', '1', '第1評価値 0.8 mg/m3・第2評価値 0.5 mg/m3（見本）', '1.1 mg/m3（見本）');
 
     $wk = fn(array $v) => kt_insert('workers', $v + array('kana' => '', 'emp_no' => '', 'sex' => '', 'left_on' => '', 'note' => '見本の作業員'));
-    $as = fn(int $w, array $v) => kt_insert('assigns', $v + array('worker_id' => $w, 'substance' => '', 'place_id' => null, 'end_on' => '', 'special' => 0, 'method_same' => 0, 'relax' => 0, 'note' => ''));
+    $as = fn(int $w, array $v) => kt_insert('assigns', $v + array('worker_id' => $w, 'substance' => '', 'place_id' => null, 'end_on' => '', 'special' => 0, 'keep5' => 0, 'method_same' => 0, 'relax' => 0, 'note' => ''));
     $ex = function (int $w, int $a, string $on, string $finding = 'nashi', array $v = array()) use ($clinic): int {
         return kt_insert('exams', $v + array('worker_id' => $w, 'assign_id' => $a, 'kind' => 'teiki', 'done_on' => $on, 'clinic' => $clinic, 'doctor' => '見本 医師（架空）', 'items' => '', 'finding' => $finding, 'finding_detail' => '', 'jinpai_kanri' => '', 'next_on' => '',
             'opinion' => $finding === 'nashi' ? '通常勤務' : '', 'opinion_detail' => '', 'opinion_on' => $finding === 'nashi' ? date('Y-m-d', strtotime($on . ' +20 days')) : '', 'opinion_doctor' => $finding === 'nashi' ? '見本 産業医（架空）' : '', 'measures' => '',
@@ -67,13 +67,13 @@ function kt_demo_seed_run(PDO $db): void
     kt_insert('exposures', array('worker_id' => $w, 'place_id' => $p2, 'measured_on' => $M(-2, 5), 'substance' => 'エチルベンゼン', 'sampling' => '8h', 'org' => $org, 'value' => '8時間TWA 18 ppm（見本）', 'standard' => '20 ppm（8時間・告示の値を写す欄。見本）', 'work' => 'スプレー塗装（見本）', 'measures' => '呼吸用保護具の使い方を見直した（見本）', 'note' => '見本の値'));
 
     $w = $wk(array('name' => '浜口 茂', 'kana' => 'ハマグチ シゲル', 'emp_no' => 'M001', 'sex' => '男', 'birth' => '1969-07-14', 'dept' => 'めっき課', 'hired_on' => '1990-04-01'));
-    $a = $as($w, array('gyomu' => 'tokka', 'substance' => 'クロム酸', 'place_id' => $p3, 'start_on' => '1990-04-01', 'special' => 1));
+    $a = $as($w, array('gyomu' => 'tokka', 'substance' => 'クロム酸', 'place_id' => $p3, 'start_on' => '1990-04-01', 'special' => 1, 'keep5' => 1));
     $ex($w, $a, $M(-9), 'nashi'); $ex($w, $a, $M(-3), 'nashi');
     $a = $as($w, array('gyomu' => 'shika', 'substance' => '硫酸', 'place_id' => $p4, 'start_on' => '1990-04-01'));
     $ex($w, $a, $M(-3), 'nashi', array('clinic' => 'くらげ歯科（架空）', 'doctor' => '見本 歯科医師（架空）'));
 
     $w = $wk(array('name' => '湊 さくら', 'kana' => 'ミナト サクラ', 'emp_no' => 'M002', 'sex' => '女', 'birth' => '1988-04-25', 'dept' => 'めっき課', 'hired_on' => '2011-04-01'));
-    $a = $as($w, array('gyomu' => 'tokka', 'substance' => 'クロム酸', 'place_id' => $p3, 'start_on' => '2011-04-01', 'special' => 1));
+    $a = $as($w, array('gyomu' => 'tokka', 'substance' => 'クロム酸', 'place_id' => $p3, 'start_on' => '2011-04-01', 'special' => 1, 'keep5' => 1));
     $ex($w, $a, $M(-12, -10), 'nashi'); $ex($w, $a, $M(-6, -10), 'nashi');
 
     $w = $wk(array('name' => '浦川 大輔', 'kana' => 'ウラカワ ダイスケ', 'emp_no' => 'M003', 'sex' => '男', 'birth' => '1993-12-02', 'dept' => 'めっき課', 'hired_on' => '2016-04-01'));
@@ -101,16 +101,16 @@ function kt_demo_seed_run(PDO $db): void
     $a = $as($w, array('gyomu' => 'jinpai', 'substance' => '金属の粉じん', 'place_id' => $p5, 'start_on' => '2008-04-01'));
     $ex($w, $a, $M(-34), 'nashi', array('jinpai_kanri' => '1', 'reported_on' => ''));
 
-    $w = $wk(array('name' => '島田 恵', 'kana' => 'シマダ メグミ', 'emp_no' => 'Q001', 'sex' => '女', 'birth' => '1979-01-05', 'dept' => '品質管理課', 'hired_on' => '2001-04-01', 'note' => '見本の作業員（以前めっき課でクロム酸を取り扱った）'));
-    $a = $as($w, array('gyomu' => 'tokka_past', 'substance' => 'クロム酸', 'start_on' => '2001-04-01', 'special' => 1, 'note' => '2018年に品質管理課へ配置転換（見本）'));
+    $w = $wk(array('name' => '島田 恵', 'kana' => 'シマダ メグミ', 'emp_no' => 'Q001', 'sex' => '女', 'birth' => '1979-01-05', 'dept' => '品質管理課', 'hired_on' => '2001-04-01', 'note' => '見本の作業員（以前めっき課で粉状のニッケル化合物を取り扱った）'));
+    $a = $as($w, array('gyomu' => 'tokka_past', 'substance' => 'ニッケル化合物（粉状の物）', 'start_on' => '2001-04-01', 'special' => 1, 'note' => '2018年に品質管理課へ配置転換（見本）'));
     $ex($w, $a, $M(-8), 'nashi'); $ex($w, $a, $M(-2), 'nashi');
 
     $w = $wk(array('name' => '渚 拓海', 'kana' => 'ナギサ タクミ', 'emp_no' => 'D006', 'sex' => '男', 'birth' => '2001-05-30', 'dept' => '塗装課', 'hired_on' => '2023-04-01'));
     $a = $as($w, array('gyomu' => 'yuki', 'substance' => 'トルエン、キシレン', 'place_id' => $p1, 'start_on' => '2023-04-01'));
     $ex($w, $a, $M(-7), 'nashi', array('items' => $yuki)); $ex($w, $a, $M(-1), 'yo', $notrep + array('items' => $yuki, 'finding_detail' => '尿中代謝物がやや高い。再検査（見本）'));
 
-    $w = $wk(array('name' => '岩瀬 和夫', 'kana' => 'イワセ カズオ', 'emp_no' => 'M900', 'sex' => '男', 'birth' => '1960-03-03', 'dept' => 'めっき課', 'hired_on' => '1982-04-01', 'left_on' => $M(-14), 'note' => '見本の退職者（クロム酸の健診記録は30年保存）'));
-    $a = $as($w, array('gyomu' => 'tokka', 'substance' => 'クロム酸', 'place_id' => $p3, 'start_on' => '1982-04-01', 'end_on' => $M(-14), 'special' => 1));
+    $w = $wk(array('name' => '岩瀬 和夫', 'kana' => 'イワセ カズオ', 'emp_no' => 'M900', 'sex' => '男', 'birth' => '1960-03-03', 'dept' => 'めっき課', 'hired_on' => '1982-04-01', 'left_on' => $M(-14), 'note' => '見本の退職者（退職後も健診の記録を保存。クロム酸は鉱石から製造する事業場ではないので5年）'));
+    $a = $as($w, array('gyomu' => 'tokka', 'substance' => 'クロム酸', 'place_id' => $p3, 'start_on' => '1982-04-01', 'end_on' => $M(-14), 'special' => 1, 'keep5' => 1));
     $ex($w, $a, $M(-20), 'nashi');
 
     kt_set('soon_days', '30');

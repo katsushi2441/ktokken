@@ -95,6 +95,7 @@ function kt_spec(string $t): array
             array('k' => 'gyomu', 'l' => '業務', 't' => 'select', 'o' => $gy, 'req' => 1, 'w' => 2), array('k' => 'substance', 'l' => '物質（取り扱う物）', 't' => 'sub', 'ph' => '例：トルエン・キシレン', 'w' => 2),
             array('k' => 'place_id', 'l' => '作業場所（単位作業場所）', 't' => 'place', 'w' => 3, 'help' => '1年以内ごとにできる条件の目安で、この場所の作業環境測定の結果を見ます'), array('k' => 'start_on', 'l' => '従事した日（始め）', 't' => 'date', 'req' => 1, 'w' => 3), array('k' => 'end_on', 'l' => '従事しなくなった日', 't' => 'date', 'w' => 3),
             array('k' => 'special', 'l' => '（業務ごとの印）', 't' => 'check', 'w' => 1),
+            array('k' => 'keep5', 'l' => KT_KEEP5_LABEL, 't' => 'check', 'w' => 1, 'help' => '特化則 第40条第2項。付けると個人票の保存は5年で数えます。頻度の緩和の対象外であることは変わりません'),
             array('k' => 'method_same', 'l' => '直近の健診のあと、作業方法を変えていない（軽微なものを除く）', 't' => 'check', 'w' => 1),
             array('k' => 'relax', 'l' => '1年以内ごとに1回で運用する（条件を確かめたうえで）', 't' => 'check', 'w' => 1, 'help' => '印を付けても、条件を満たす目安が出ないときは6月以内ごとで数えます'),
             array('k' => 'note', 'l' => 'メモ', 'w' => 1),
@@ -103,7 +104,7 @@ function kt_spec(string $t): array
             array('k' => 'assign_id', 'l' => '業務', 't' => 'assign', 'req' => 1, 'w' => 2), array('k' => 'kind', 'l' => '健診の種類', 't' => 'select', 'o' => kt_exam_kinds(), 'w' => 2),
             array('k' => 'done_on', 'l' => '実施日', 't' => 'date', 'req' => 1, 'w' => 3), array('k' => 'clinic', 'l' => '医療機関', 'w' => 3), array('k' => 'doctor', 'l' => '健診をした医師', 'w' => 3),
             array('k' => 'items', 'l' => '検査の項目（メモ）', 'ph' => '例：尿中代謝物・肝機能・貧血', 'w' => 1),
-            array('k' => 'finding', 'l' => '結果（所見の有無）', 't' => 'select', 'o' => kt_findings(), 'w' => 3), array('k' => 'jinpai_kanri', 'l' => 'じん肺管理区分（じん肺健診のとき）', 't' => 'select', 'o' => kt_jinpai_kanri(), 'w' => 3), array('k' => 'next_on', 'l' => '次回の予定日', 't' => 'date', 'w' => 3, 'help' => '空なら台帳が目安を出します'),
+            array('k' => 'finding', 'l' => '結果（所見の有無）', 't' => 'select', 'o' => kt_findings(), 'w' => 3), array('k' => 'jinpai_kanri', 'l' => 'じん肺管理区分（じん肺健診のとき）', 't' => 'select', 'o' => kt_jinpai_kanri(), 'w' => 3), array('k' => 'next_on', 'l' => '次回の予定日', 't' => 'date', 'w' => 3, 'help' => '間隔の目安より早い日を入れると、その日を次の期限にします。空なら台帳が目安を出します'),
             array('k' => 'finding_detail', 'l' => '所見の内容', 't' => 'textarea', 'w' => 1),
             array('k' => 'opinion', 'l' => '医師の意見', 't' => 'select', 'o' => kt_opinions(), 'w' => 3), array('k' => 'opinion_on', 'l' => '意見を聴いた日', 't' => 'date', 'w' => 3), array('k' => 'opinion_doctor', 'l' => '意見を述べた医師', 'w' => 3),
             array('k' => 'opinion_detail', 'l' => '医師の意見の内容', 't' => 'textarea', 'w' => 2), array('k' => 'measures', 'l' => '事後措置（就業場所の変更・作業の転換・時間の短縮など）', 't' => 'textarea', 'w' => 2),
@@ -121,7 +122,7 @@ function kt_spec(string $t): array
             array('k' => 'method', 'l' => '測定の方法', 't' => 'select', 'o' => kt_methods(), 'w' => 3), array('k' => 'point', 'l' => '測定箇所', 'w' => 3), array('k' => 'conditions', 'l' => '測定条件', 'w' => 3),
             array('k' => 'result_1', 'l' => 'A測定（C測定）の結果', 'ph' => '例：第1評価値 12 ppm・第2評価値 8 ppm', 'w' => 2), array('k' => 'result_2', 'l' => 'B測定（D測定）の結果', 'ph' => '例：15 ppm', 'w' => 2),
             array('k' => 'kanri', 'l' => '管理区分（評価の結果）', 't' => 'select', 'o' => kt_kanri(), 'w' => 3), array('k' => 'evaluated_on', 'l' => '評価した日', 't' => 'date', 'w' => 3), array('k' => 'evaluator', 'l' => '評価を実施した者の氏名', 'w' => 3),
-            array('k' => 'measures', 'l' => '結果に基づいて講じた措置の概要', 't' => 'textarea', 'w' => 2), array('k' => 'next_on', 'l' => '次回の予定日', 't' => 'date', 'w' => 3, 'help' => '空なら台帳が目安を出します'), array('k' => 'note', 'l' => 'メモ', 'w' => 3),
+            array('k' => 'measures', 'l' => '結果に基づいて講じた措置の概要', 't' => 'textarea', 'w' => 2), array('k' => 'next_on', 'l' => '次回の予定日', 't' => 'date', 'w' => 3, 'help' => '間隔の目安より早い日を入れると、その日を次の期限にします。空なら台帳が目安を出します'), array('k' => 'note', 'l' => 'メモ', 'w' => 3),
         ),
         'k3' => array(
             array('k' => 'kaizen_on', 'l' => kt_k3_steps()['kaizen_on']['label'], 't' => 'date', 'w' => 3), array('k' => 'kaizen', 'l' => '点検の結果と改善の内容', 't' => 'textarea', 'w' => 2), array('k' => 'shuchi_on', 'l' => kt_k3_steps()['shuchi_on']['label'], 't' => 'date', 'w' => 3),
@@ -280,10 +281,18 @@ function kt_exam_next(array $a): array
         if ($relax['state'] === 'ok') { $months = 12; $note = '1年以内ごとで運用（条件を満たす目安）'; }
         else $note = '1年以内ごとの印がありますが、条件を満たす目安が出ないので' . kt_months_label($months) . '以内ごとで数えています';
     }
+    if ($months <= 0 && $base && (string)$base['next_on'] > (string)$base['done_on']) return array('next' => (string)$base['next_on'], 'months' => 0, 'base' => $base, 'lv' => kt_level((string)$base['next_on'], kt_soon_days()) ?: 'ok', 'note' => '入れた次回の予定日です。' . ($g['months_note'] ?? '定期の間隔の決まりはありません'), 'relax' => $relax);
     if ($months <= 0) return array('next' => '', 'months' => 0, 'base' => $base, 'lv' => '', 'note' => $g['months_note'] ?? '定期の間隔の決まりはありません', 'relax' => $relax);
     if (!$base) return array('next' => (string)$a['start_on'], 'months' => $months, 'base' => null, 'lv' => 'none', 'note' => '健診の記録がありません（雇入れ・配置替えの際の健診が要る業務です）', 'relax' => $relax);
-    $next = kt_add_months((string)$base['done_on'], $months);
-    return array('next' => $next, 'months' => $months, 'base' => $base, 'lv' => kt_level($next, kt_soon_days()) ?: 'ok', 'note' => $note ?: kt_months_label($months) . '以内ごと', 'relax' => $relax);
+    [$next, $plan] = kt_plan_next((string)$base['done_on'], (string)$base['next_on'], kt_add_months((string)$base['done_on'], $months));
+    return array('next' => $next, 'months' => $months, 'base' => $base, 'lv' => kt_level($next, kt_soon_days()) ?: 'ok', 'note' => ($note ?: kt_months_label($months) . '以内ごと') . $plan, 'relax' => $relax);
+}
+/** 入れた「次回の予定日」が法定の間隔の目安までなら、それを次の期限にする。目安を過ぎる予定日は使わず、そのことを書く。戻り値は [期限, 添える言葉]。 */
+function kt_plan_next(string $done, string $plan, string $limit): array
+{
+    if ($plan === '' || $plan <= $done) return array($limit, '');
+    if ($plan <= $limit) return array($plan, '（入れた次回の予定日です。間隔の目安は ' . $limit . ' まで）');
+    return array($limit, '（入れた次回の予定日 ' . $plan . ' は目安を過ぎるので、目安の日で数えています）');
 }
 function kt_level(string $date, int $soon): string { if ($date === '') return ''; $n = kt_days(kt_today(), $date); return $n < 0 ? 'over' : ($n <= $soon ? 'near' : ''); }
 /** 健診の期限が過ぎた・近い・記録が無い（いま従事している人だけ。退職した人は除く）。 */
@@ -336,9 +345,9 @@ function kt_meas_next(array $p): array
     if ($p['kind'] === 'denri' && (int)$p['special']) $months = 6;
     $last = kt_one('SELECT * FROM meas WHERE place_id = ? ORDER BY measured_on DESC, id DESC LIMIT 1', array((int)$p['id']));
     $lastk = kt_one("SELECT * FROM meas WHERE place_id = ? AND kanri <> '' ORDER BY measured_on DESC, id DESC LIMIT 1", array((int)$p['id']));
-    if (!$last) return array('next' => '', 'months' => $months, 'last' => null, 'kanri' => '', 'lv' => 'none');
-    $next = kt_add_months((string)$last['measured_on'], $months);
-    return array('next' => $next, 'months' => $months, 'last' => $last, 'kanri' => (string)($lastk['kanri'] ?? ''), 'lv' => kt_level($next, kt_soon_days()) ?: 'ok', 'k3' => $lastk && $lastk['kanri'] === '3' ? $lastk : null);
+    if (!$last) return array('next' => '', 'months' => $months, 'last' => null, 'kanri' => '', 'lv' => 'none', 'note' => '');
+    [$next, $plan] = kt_plan_next((string)$last['measured_on'], (string)$last['next_on'], kt_add_months((string)$last['measured_on'], $months));
+    return array('next' => $next, 'months' => $months, 'last' => $last, 'note' => $plan, 'kanri' => (string)($lastk['kanri'] ?? ''), 'lv' => kt_level($next, kt_soon_days()) ?: 'ok', 'k3' => $lastk && $lastk['kanri'] === '3' ? $lastk : null);
 }
 function kt_due_meas(bool $all = false): array
 {
@@ -372,7 +381,7 @@ function kt_k3_places(): array
 function kt_exam_keep(array $e, array $a): array
 {
     $g = kt_g((string)$a['gyomu']);
-    $years = (int)$a['special'] && isset($g['keep_special']) && ($g['special']['effect'] ?? '') === 'keep30' ? (int)$g['keep_special'] : (int)$g['keep'];
+    $years = (int)$a['special'] && isset($g['keep_special']) && ($g['special']['effect'] ?? '') === 'keep30' && !(int)($a['keep5'] ?? 0) ? (int)$g['keep_special'] : (int)$g['keep'];
     if (!empty($g['keep_from_end'])) return array('years' => $years, 'until' => $a['end_on'] !== '' ? kt_add_months((string)$a['end_on'], $years * 12) : '', 'label' => '従事しなくなった日から' . $years . '年');
     return array('years' => $years, 'until' => kt_add_months((string)$e['done_on'], $years * 12), 'label' => $years . '年');
 }
@@ -500,7 +509,7 @@ function kt_read(array $spec, array $src): array
 
 /* ================= 入口 ================= */
 if (PHP_SAPI !== 'cli' || getenv('KT_WEB_TEST')) {
-    session_name('ktokken_' . substr(hash('sha256', __DIR__), 0, 12)); session_start();
+    session_name('ktokken_' . substr(hash('sha256', __DIR__), 0, 12)); session_set_cookie_params(array('lifetime' => 0, 'path' => '/', 'httponly' => true, 'samesite' => 'Lax', 'secure' => kt_https())); session_start();
     $p = (string)($_GET['p'] ?? '');
     if (($_GET['api'] ?? '') === 'mcp') { kt_api_mcp(); exit; }
     if ($p === 'login' || !kt_in()) { kt_page_login(); exit; }
@@ -663,7 +672,7 @@ function kt_page_worker(int $id): void
     foreach ($as as $a) {
         $g = kt_g((string)$a['gyomu']); $n = kt_exam_next($a); $act = kt_assign_active($a);
         echo '<details class="box"' . ($act ? ' open' : '') . '><summary><b>' . h($g['name']) . '</b>' . ($a['substance'] ? '：' . h($a['substance']) : '') . '　<span class="mut">' . h($a['start_on']) . '〜' . h($a['end_on']) . ($act ? '' : '（終わった）') . '</span></summary>'
-           . '<div class="grid2" style="margin-top:8px"><dl class="meta"><dt>作業場所</dt><dd>' . h($a['pname'] ?: '—') . '</dd><dt>根拠</dt><dd>' . h($g['basis']) . '</dd>' . ((int)$a['special'] && isset($g['special']) ? '<dt>印</dt><dd>' . h($g['special']['label']) . '</dd>' : '') . '<dt>次の健診の目安</dt><dd>' . ($act ? kt_lv($n['lv'], (string)$n['next']) . '<br><span class="mut">' . h($n['note']) . '</span>' : '従事が終わっています') . '</dd></dl>';
+           . '<div class="grid2" style="margin-top:8px"><dl class="meta"><dt>作業場所</dt><dd>' . h($a['pname'] ?: '—') . '</dd><dt>根拠</dt><dd>' . h($g['basis']) . '</dd>' . ((int)$a['special'] && isset($g['special']) ? '<dt>印</dt><dd>' . h($g['special']['label']) . ((int)$a['keep5'] ? '<br>' . h(KT_KEEP5_LABEL) : '') . '</dd>' : '') . '<dt>次の健診の目安</dt><dd>' . ($act ? kt_lv($n['lv'], (string)$n['next']) . '<br><span class="mut">' . h($n['note']) . '</span>' : '従事が終わっています') . '</dd></dl>';
         if ($n['relax']['state'] !== 'na') {
             echo '<div><b style="font-size:13.5px">1年以内ごとにできる条件の目安（' . h($g['relax_basis']) . '）</b><ul class="chk">';
             foreach ($n['relax']['checks'] as $c) echo '<li>' . ($c[1] === true ? '<span class="lv ok">満たす</span>' : ($c[1] === false ? '<span class="lv near">満たさない</span>' : '<span class="lv gray">分からない</span>')) . ' ' . h($c[0]) . '<br><span class="mut">' . h($c[2]) . '</span></li>';
@@ -686,6 +695,8 @@ function kt_page_worker(int $id): void
     echo '</div>';
     kt_foot();
 }
+/** クロム酸等の保存5年の印（特化則 第40条第2項の括弧書き）を使う業務か。 */
+function kt_keep5_gyomu(string $gyomu): bool { return in_array($gyomu, array('tokka', 'tokka_past'), true); }
 function kt_special_label(string $gyomu): string { return kt_g($gyomu)['special']['label'] ?? ''; }
 function kt_page_assign_edit(int $id): void
 {
@@ -697,6 +708,8 @@ function kt_page_assign_edit(int $id): void
         if (!kt_csrf_ok()) $err = '画面を開き直してから、もう一度保存してください。';
         elseif (!empty($_POST['delete']) && $a) { kt_exec('DELETE FROM exams WHERE assign_id = ?', array($id)); kt_exec('DELETE FROM assigns WHERE id = ?', array($id)); kt_go(kt_u('worker', array('id' => $wid))); return; }
         if (!$err && kt_special_label((string)$v['gyomu']) === '') $v['special'] = 0;
+        if (!$err && !kt_keep5_gyomu((string)$v['gyomu'])) $v['keep5'] = 0;
+        if (!$err && (int)$v['keep5'] && !(int)$v['special']) $err = 'クロム酸等は特別管理物質です。「' . kt_special_label((string)$v['gyomu']) . '」の印も付けてください。';
         if (!$err && $v['end_on'] !== '' && $v['end_on'] < $v['start_on']) $err = '従事しなくなった日が、従事した日より前になっています。';
         if (!$err) { if ($a) kt_update('assigns', $id, $v); else kt_insert('assigns', $v + array('worker_id' => $wid)); kt_go(kt_u('worker', array('id' => $wid))); return; }
     }
@@ -706,7 +719,7 @@ function kt_page_assign_edit(int $id): void
        . '<p class="mut">業務ごとの印：' . h(implode('／', array_map(fn($k, $l) => kt_g($k)['name'] . '＝' . $l, array_keys($sp), $sp))) . '。当てはまらない業務では印を付けても使いません。</p>'
        . '<p style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn">保存</button><a class="btn gray" href="' . h(kt_u('worker', array('id' => $wid))) . '">戻る</a>'
        . ($a ? '<span style="flex:1"></span><button class="btn gray sm" name="delete" value="1" onclick="return confirm(\'この業務と、結び付いた健診の記録を消します。従事が終わっただけなら「従事しなくなった日」を入れてください。消しますか？\')">消す</button>' : '') . '</p></form>'
-       . '<script>(function(){var s=document.getElementById("f_gyomu"),c=document.querySelector("input[name=special]"),m=' . json_encode($sp, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) . ';if(!s||!c)return;function f(){var l=c.parentNode.querySelector("span");c.parentNode.parentNode.hidden=!m[s.value];if(m[s.value])l.textContent=m[s.value]}s.onchange=f;f()})();</script></div>';
+       . '<script>(function(){var s=document.getElementById("f_gyomu"),c=document.querySelector("input[name=special]"),m=' . json_encode($sp, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) . ';if(!s||!c)return;var q=document.querySelector("input[name=keep5]");function f(){if(q)q.parentNode.parentNode.hidden=["tokka","tokka_past"].indexOf(s.value)<0;var l=c.parentNode.querySelector("span");c.parentNode.parentNode.hidden=!m[s.value];if(m[s.value])l.textContent=m[s.value]}s.onchange=f;f()})();</script></div>';
     kt_foot();
 }
 function kt_page_exam_edit(int $id): void
@@ -776,7 +789,7 @@ function kt_page_place(int $id): void
     $k = kt_mk((string)$p['kind']); $n = kt_meas_next($p); $ms = kt_meas_of($id);
     kt_head($p['name'] . '｜' . KT_NAME); kt_top('places');
     echo '<p class="mut" style="margin:4px 0"><a href="' . h(kt_u('places')) . '">← 作業場所と測定</a></p><div class="card"><div class="bar"><h1 style="margin:0">' . h($p['name']) . '</h1><span style="flex:1"></span><a class="btn gray sm" href="' . h(kt_u('place_edit', array('id' => $id))) . '">直す</a></div>'
-       . '<dl class="meta" style="margin-top:8px"><dt>測定の種類</dt><dd>' . h($k['name']) . '（' . h(kt_months_label((int)$n['months'])) . '以内ごと・記録は' . kt_meas_keep(array('measured_on' => kt_today()), $p)['years'] . '年保存：' . h($k['basis']) . '）</dd><dt>物質</dt><dd>' . h($p['substances']) . '</dd><dt>建屋・場所</dt><dd>' . h($p['building']) . '</dd><dt>いちばん新しい評価</dt><dd>' . ($k['kanri'] ? kt_kanri_tag((string)$n['kanri']) : '—') . '</dd><dt>次の測定の目安</dt><dd>' . kt_lv((string)$n['lv'], (string)$n['next']) . '</dd></dl></div>';
+       . '<dl class="meta" style="margin-top:8px"><dt>測定の種類</dt><dd>' . h($k['name']) . '（' . h(kt_months_label((int)$n['months'])) . '以内ごと・記録は' . kt_meas_keep(array('measured_on' => kt_today()), $p)['years'] . '年保存：' . h($k['basis']) . '）</dd><dt>物質</dt><dd>' . h($p['substances']) . '</dd><dt>建屋・場所</dt><dd>' . h($p['building']) . '</dd><dt>いちばん新しい評価</dt><dd>' . ($k['kanri'] ? kt_kanri_tag((string)$n['kanri']) : '—') . '</dd><dt>次の測定の目安</dt><dd>' . kt_lv((string)$n['lv'], (string)$n['next']) . '' . ($n['note'] !== '' ? '<br><span class="mut">' . h($n['note']) . '</span>' : '') . '</dd></dl></div>';
     if (!empty($n['k3'])) {
         $r = kt_one('SELECT * FROM k3 WHERE meas_id = ?', array((int)$n['k3']['id'])) ?: array();
         echo '<div class="card" style="border-color:#eab6b6"><div class="bar"><h2 style="margin:0">第3管理区分の措置（' . h($n['k3']['measured_on']) . ' の評価）</h2><span style="flex:1"></span><a class="btn sm" href="' . h(kt_u('k3_edit', array('meas' => $n['k3']['id']))) . '">措置を記録する</a></div><div class="scroll-x" style="margin-top:8px"><table><tr><th>記録すること</th><th>記録</th><th>決まり（短くしたもの）</th></tr>';
@@ -996,7 +1009,7 @@ function kt_page_csv(): void
         foreach (kt_all('SELECT * FROM workers ORDER BY dept, kana, name') as $w) kt_put($o, array_merge(array_map(fn($k) => (string)$w[$k], $cols), array(implode('・', array_map(fn($a) => kt_g((string)$a['gyomu'])['name'] . ($a['substance'] ? '（' . $a['substance'] . '）' : ''), array_filter(kt_assigns((int)$w['id']), 'kt_assign_active'))))));
     } elseif ($t === 'exams') {
         kt_put($o, array('社員番号', '氏名', '所属', '業務', '物質', '健診の種類', '実施日', '医療機関', '医師', '検査の項目', '結果', '所見の内容', 'じん肺管理区分', '医師の意見', '意見の内容', '意見を聴いた日', '意見を述べた医師', '事後措置', '本人に知らせた日', '報告した日', '保存の期限の目安'));
-        foreach (kt_all('SELECT e.*, a.gyomu, a.substance, a.special, a.end_on, w.name wname, w.emp_no, w.dept FROM exams e JOIN assigns a ON a.id = e.assign_id JOIN workers w ON w.id = e.worker_id ORDER BY e.done_on DESC') as $e) {
+        foreach (kt_all('SELECT e.*, a.gyomu, a.substance, a.special, a.keep5, a.end_on, w.name wname, w.emp_no, w.dept FROM exams e JOIN assigns a ON a.id = e.assign_id JOIN workers w ON w.id = e.worker_id ORDER BY e.done_on DESC') as $e) {
             $kp = kt_exam_keep($e, $e);
             kt_put($o, array($e['emp_no'], $e['wname'], $e['dept'], kt_g((string)$e['gyomu'])['name'], $e['substance'], kt_exam_kinds()[$e['kind']] ?? $e['kind'], $e['done_on'], $e['clinic'], $e['doctor'], $e['items'], kt_findings()[$e['finding']] ?? '', $e['finding_detail'], kt_jinpai_kanri()[$e['jinpai_kanri']] ?? '', $e['opinion'], $e['opinion_detail'], $e['opinion_on'], $e['opinion_doctor'], $e['measures'], $e['notified_on'], $e['reported_on'], $kp['until'] ?: $kp['label']));
         }

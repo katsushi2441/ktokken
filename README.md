@@ -73,5 +73,7 @@ kkagaku の CSV（成分・CAS・製品名・使用部署・照合の結果）�
 ```sh
 php tests/logic_cli.php              # 期限・緩和の条件・保存期間・第3管理区分の計算（デモの見本でも確かめる）
 /usr/bin/python3 tests/verify_egov.py  # 条文の間隔・年数・様式の名前を e-Gov 法令API の現行の版と突き合わせる
-/usr/bin/python3 tests/e2e.py 18406    # 画面を通しで操作（手元で php -S を立てて止める）
+# 画面の通し: 空いているポート P1・P2 で、見本ありと見本なしの2つを立ててから流す（終わったら止める）
+bash tests/serve_local.sh P1 demo & bash tests/serve_local.sh P2 &
+/usr/bin/python3 tests/e2e.py http://127.0.0.1:P1/ktokken.php --plain http://127.0.0.1:P2/ktokken.php
 ```

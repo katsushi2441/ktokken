@@ -50,14 +50,14 @@ function kt_gyomu(): array
             'measure' => 'yuki'),
         'tokka' => array('name' => '特定化学物質業務', 'law' => 'tokka', 'basis' => '特化則 第39条第1項・別表第三（安衛令第22条第1項第3号）', 'months' => 6,
             'months_note' => '別表第三の期間は6月（ベリリウム等・ニッケルカルボニルの胸部エックス線直接撮影は1年）',
-            'relax' => 'env3', 'relax_basis' => '特化則 第39条第4項（特別管理物質と安衛令第16条第1項の物は除く）', 'keep' => 5, 'keep_special' => 30, 'keep_basis' => '特化則 第40条（特別管理物質は30年）',
-            'special' => array('label' => '特別管理物質（30年保存。頻度の緩和の対象外）', 'effect' => 'keep30'),
+            'relax' => 'env3', 'relax_basis' => '特化則 第39条第4項（特別管理物質と安衛令第16条第1項の物は除く）', 'keep' => 5, 'keep_special' => 30, 'keep_basis' => '特化則 第40条（特別管理物質は30年。クロム酸等は鉱石から製造する事業場に限る）',
+            'special' => array('label' => '特別管理物質（個人票は30年保存。頻度の緩和の対象外）', 'effect' => 'keep30'),
             'form' => '特定化学物質健康診断個人票（様式第2号）', 'opinion' => '特化則 第40条の2（健診の日から3月以内）',
             'report' => '定期の健診をしたら遅滞なく「特定化学物質健康診断結果報告書（様式第3号）」を所轄労働基準監督署長に提出（特化則 第41条）',
             'measure' => 'tokka'),
         'tokka_past' => array('name' => '特定化学物質業務（過去に従事・配置転換後）', 'law' => 'tokka', 'basis' => '特化則 第39条第2項（安衛令第22条第2項）', 'months' => 6,
-            'relax' => '', 'keep' => 5, 'keep_special' => 30, 'keep_basis' => '特化則 第40条（特別管理物質は30年）',
-            'special' => array('label' => '特別管理物質（30年保存）', 'effect' => 'keep30'),
+            'relax' => '', 'keep' => 5, 'keep_special' => 30, 'keep_basis' => '特化則 第40条（特別管理物質は30年。クロム酸等は鉱石から製造する事業場に限る）',
+            'special' => array('label' => '特別管理物質（個人票は30年保存）', 'effect' => 'keep30'),
             'form' => '特定化学物質健康診断個人票（様式第2号）', 'opinion' => '特化則 第40条の2（健診の日から3月以内）',
             'report' => '定期の健診をしたら遅滞なく「特定化学物質健康診断結果報告書（様式第3号）」を提出（特化則 第41条）', 'measure' => ''),
         'namari' => array('name' => '鉛業務', 'law' => 'namari', 'basis' => '鉛則 第53条第1項（安衛令第22条第1項第4号）', 'months' => 6,
@@ -111,7 +111,7 @@ function kt_measure_kinds(): array
 {
     return array(
         'yuki'    => array('name' => '有機溶剤', 'months' => 6, 'keep' => 3, 'basis' => '有機則 第28条第2項・第3項、評価は第28条の2', 'kanri' => true, 'k3' => '有機則 第28条の3・第28条の3の2'),
-        'tokka'   => array('name' => '特定化学物質', 'months' => 6, 'keep' => 3, 'keep_special' => 30, 'special_label' => '30年保存の物（特化則 第36条第3項に掲げる物・クロム酸等）', 'basis' => '特化則 第36条、評価は第36条の2', 'kanri' => true, 'k3' => '特化則 第36条の3・第36条の3の2'),
+        'tokka'   => array('name' => '特定化学物質', 'months' => 6, 'keep' => 3, 'keep_special' => 30, 'special_label' => '30年保存の物（特化則 第36条第3項に掲げる物。クロム酸等は鉱石から製造する事業場に限る）', 'basis' => '特化則 第36条、評価は第36条の2', 'kanri' => true, 'k3' => '特化則 第36条の3・第36条の3の2'),
         'namari'  => array('name' => '鉛', 'months' => 12, 'keep' => 3, 'basis' => '鉛則 第52条、評価は第52条の2', 'kanri' => true, 'k3' => '鉛則 第52条の3・第52条の3の2'),
         'sekimen' => array('name' => '石綿', 'months' => 6, 'keep' => 40, 'basis' => '石綿則 第36条、評価は第37条', 'kanri' => true, 'k3' => '石綿則 第38条'),
         'funjin'  => array('name' => '粉じん', 'months' => 6, 'keep' => 7, 'basis' => '粉じん則 第26条第1項・第8項、評価は第26条の2', 'kanri' => true, 'k3' => '粉じん則 第26条の3・第26条の3の2'),
@@ -121,6 +121,7 @@ function kt_measure_kinds(): array
 /** 第3管理区分の場所で、作業環境管理専門家の意見を聴いたあとに要る措置の間隔（有機則 第28条の3の2第5項 など）。 */
 const KT_K3_SAMPLING_MONTHS = 6;   // 呼吸用保護具の選び方のための濃度の測定（個人サンプリング法など）：6月以内ごとに1回
 const KT_K3_FIT_MONTHS = 12;       // 面体のある呼吸用保護具が適切に装着されているかの確認：1年以内ごとに1回（記録は3年）
+const KT_KEEP5_LABEL = 'クロム酸等を、鉱石から製造する事業場以外で取り扱う（個人票の保存は5年。めっきなど）';   // 特化則 第40条第2項の括弧書き
 const KT_OPINION_MONTHS = 3;       // 医師の意見聴取：健診の日から3月以内（各規則）
 
 /** 第3管理区分の場所で記録する手順（条文を短くしたもの。有機則 第28条の3・第28条の3の2 の並び。特化則・鉛則・粉じん則も同じ並び）。 */
